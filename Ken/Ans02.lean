@@ -29,7 +29,8 @@ end Ans2
 namespace Ans3
 -- 練習 2.3 の答え
 example {C : Type} [Category C] {A B X Y Z : C}
-    (f : A ⟶ B) (g : B ⟶ X) (h : X ⟶ Y) (k : Y ⟶ Z) :
+    (f : A ⟶ B) (g : B ⟶ X) (h : X ⟶ Y)
+    (k : Y ⟶ Z) :
     ((f ≫ g) ≫ h) ≫ k = f ≫ (g ≫ (h ≫ k)) := by
   rw [assoc, assoc]
 end Ans3

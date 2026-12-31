@@ -62,10 +62,14 @@ def isoOfApp {F G : C ⥤ D}
       naturality := h }
   inv :=
     { app := fun X => (i X).inv
-      naturality := fun {X Y} f => by
-        rw [← comp_id (F.map f), ← (i Y).hom_inv,
-          ← assoc (F.map f), h, assoc, ← assoc,
-          (i X).inv_hom, id_comp] }
+      naturality := by
+        intro X Y f -- ①
+        rw [← comp_id (F.map f),
+          ← (i Y).hom_inv] -- ②
+        rw [← assoc (F.map f), h] -- ③
+        rw [assoc, ← assoc] -- ④
+        rw [(i X).inv_hom] -- ⑤
+        rw [id_comp] }
   hom_inv := NatTrans.ext fun X => (i X).hom_inv
   inv_hom := NatTrans.ext fun X => (i X).inv_hom
 end

@@ -149,6 +149,17 @@ theorem inj_of_mono {X Y : Type} (f : X ⟶ Y)
   exact congrFun key ()
 
 -- 続き：inj_of_mono の下に貼る
+theorem surj_of_epi {X Y : Type} (f : X ⟶ Y)
+    (hf : Epi f) (y : Y) : ∃ x, f x = y := by
+  have key := hf (fun b => ∃ x, f x = b)
+    (fun _ => True) (by
+      funext x
+      exact propext
+        ⟨fun _ => trivial, fun _ => ⟨x, rfl⟩⟩)
+  rw [congrFun key y]
+  trivial
+
+-- 続き：surj_of_epi の下に貼る
 def one : LeCat := (1 : Nat)
 def two : LeCat := (2 : Nat)
 
