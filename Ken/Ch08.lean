@@ -162,6 +162,7 @@ structure Equivalence (C : Type u₁) [Category.{v₁} C]
   unit : Functor.idF C ≅ F ⋙ G
   counit : G ⋙ F ≅ Functor.idF D
 
+-- 続き：Equivalence の下に貼る
 def grCounit :
     toGr ⋙ ofGr ≅ Functor.idF (Shp ⥤ Type) :=
   isoOfApp
